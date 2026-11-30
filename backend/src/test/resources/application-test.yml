@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:wimt;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+app:
+  jwt:
+    secret: dGVzdC1zZWNyZXQta2V5LWZvci13aGVyZWlzbXl0aW1lLXRlc3RzLW9ubHktMTIzNDU2
+    expiration-minutes: 60

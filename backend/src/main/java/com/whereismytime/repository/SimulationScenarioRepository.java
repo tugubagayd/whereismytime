@@ -1,0 +1,18 @@
+package com.whereismytime.repository;
+
+import com.whereismytime.entity.SimulationScenario;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface SimulationScenarioRepository extends JpaRepository<SimulationScenario, Long> {
+
+    List<SimulationScenario> findByUserIdOrderByUpdatedAtDesc(Long userId);
+
+    Optional<SimulationScenario> findByIdAndUserId(Long id, Long userId);
+
+    boolean existsByUserIdAndNameIgnoreCase(Long userId, String name);
+
+    boolean existsByUserIdAndNameIgnoreCaseAndIdNot(Long userId, String name, Long id);
+}

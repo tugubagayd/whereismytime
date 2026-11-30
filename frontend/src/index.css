@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "material-symbols/outlined.css";
+
+/* Class-based dark mode: <html class="dark"> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens from the Stitch design system (docs: Stitch DESIGN.md).
+ * Light values are the originals; dark values are derived counterparts (see .dark below).
+ * Utilities reference these variables, so redefining them under .dark switches the whole UI.
+ */
+@theme {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-background: #f8f9ff;
+  --color-surface: #f8f9ff;
+  --color-surface-dim: #cbdbf5;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #eff4ff;
+  --color-surface-container: #e5eeff;
+  --color-surface-container-high: #dce9ff;
+  --color-surface-container-highest: #d3e4fe;
+  --color-on-surface: #0b1c30;
+  --color-on-surface-variant: #464554;
+  --color-outline: #767586;
+  --color-outline-variant: #c7c4d7;
+  --color-inverse-surface: #213145;
+  --color-inverse-on-surface: #eaf1ff;
+
+  --color-primary: #4648d4;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #6063ee;
+  --color-primary-fixed: #e1e0ff;
+  --color-primary-fixed-dim: #c0c1ff;
+  --color-on-primary-fixed-variant: #2f2ebe;
+
+  --color-secondary: #6b38d4;
+  --color-secondary-fixed: #e9ddff;
+  --color-secondary-fixed-dim: #d0bcff;
+  --color-on-secondary-fixed-variant: #5516be;
+
+  --color-tertiary: #006c49;
+  --color-tertiary-fixed: #6ffbbe;
+  --color-on-tertiary-fixed-variant: #005236;
+
+  --color-warning: #b45309;
+  --color-warning-container: #fef3c7;
+  --color-on-warning-container: #92400e;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  /* Typography scale */
+  --text-display-lg: 36px;
+  --text-display-lg--line-height: 44px;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-lg--font-weight: 600;
+  --text-display-md: 28px;
+  --text-display-md--line-height: 36px;
+  --text-display-md--letter-spacing: -0.02em;
+  --text-display-md--font-weight: 600;
+  --text-headline-lg: 24px;
+  --text-headline-lg--line-height: 32px;
+  --text-headline-lg--letter-spacing: -0.015em;
+  --text-headline-lg--font-weight: 600;
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: -0.01em;
+  --text-headline-md--font-weight: 600;
+  --text-headline-sm: 16px;
+  --text-headline-sm--line-height: 24px;
+  --text-headline-sm--letter-spacing: -0.005em;
+  --text-headline-sm--font-weight: 600;
+  --text-title-lg: 15px;
+  --text-title-lg--line-height: 22px;
+  --text-title-lg--font-weight: 500;
+  --text-title-md: 14px;
+  --text-title-md--line-height: 20px;
+  --text-title-md--font-weight: 500;
+  --text-body-lg: 15px;
+  --text-body-lg--line-height: 24px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 18px;
+  --text-label-lg: 13px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--font-weight: 500;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.01em;
+  --text-label-md--font-weight: 500;
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.02em;
+  --text-label-sm--font-weight: 500;
+
+  /* Ambient elevation */
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+  --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.06), 0 2px 4px rgba(15, 23, 42, 0.03);
+  --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+}
+
+/* Dark counterparts of the same roles. */
+.dark {
+  --color-background: #0b1220;
+  --color-surface: #0b1220;
+  --color-surface-dim: #334263;
+  --color-surface-container-lowest: #111a2e;
+  --color-surface-container-low: #16213a;
+  --color-surface-container: #1b2744;
+  --color-surface-container-high: #223050;
+  --color-surface-container-highest: #2a3a5e;
+  --color-on-surface: #e6ecff;
+  --color-on-surface-variant: #b4b8cc;
+  --color-outline: #8e91a8;
+  --color-outline-variant: #2f3b57;
+  --color-inverse-surface: #e2e8f0;
+  --color-inverse-on-surface: #0f172a;
+
+  --color-primary: #6366f1;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #7c7ff5;
+  --color-primary-fixed: #262a66;
+  --color-primary-fixed-dim: #4b4fc4;
+  --color-on-primary-fixed-variant: #c7c8ff;
+
+  --color-secondary: #a98af5;
+  --color-secondary-fixed: #30245a;
+  --color-secondary-fixed-dim: #6a52c2;
+  --color-on-secondary-fixed-variant: #ddd0ff;
+
+  --color-tertiary: #34d399;
+  --color-tertiary-fixed: #0d3b2c;
+  --color-on-tertiary-fixed-variant: #7ff0c3;
+
+  --color-warning: #fbbf24;
+  --color-warning-container: #3a2b0c;
+  --color-on-warning-container: #fcd34d;
+
+  --color-error: #f87171;
+  --color-on-error: #1a0606;
+  --color-error-container: #4a1c20;
+  --color-on-error-container: #fecaca;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-background font-sans text-body-md text-on-surface antialiased;
+}
+
+/* Material Symbols: 20px default, optional filled variant. */
+.material-symbols-outlined {
+  font-size: 20px;
+  line-height: 1;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  user-select: none;
+}
+.icon-filled {
+  font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+/* Durations, timestamps and percentages never jitter. */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
